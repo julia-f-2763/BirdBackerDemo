@@ -219,6 +219,7 @@ html.dark-ui .modal{background:var(--light)}
 .bc-name h2{margin:0;padding:0;font-size:1.6rem}
 .sci{font-style:italic;font-family:var(--head);font-size:.95rem;margin:2px 0 0 44px}
 .bc-text{font-size:.95rem}
+.bc-text::before{content:"";float:right;width:44px;height:40px}
 .facts{margin-top:16px}
 .facts .x{display:none}
 .facts h3{font-size:1.05rem;margin:0 0 8px}
