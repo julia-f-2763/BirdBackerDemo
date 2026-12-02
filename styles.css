@@ -125,7 +125,7 @@ html.dark-ui .sorter .chk{background:var(--light)}
 .sorter .vc{display:block;text-align:right;font-size:.8rem;margin-top:0}
 .mybirds .sheet{margin:var(--gap) var(--gap) var(--gap) 0;align-self:start}
 .progress{margin:6px 0 18px}
-.bar{height:12px;background:color-mix(in srgb,var(--main) 60%,#fff);border-radius:6px;overflow:hidden;margin-top:6px;max-width:420px}
+.bar{height:12px;background:color-mix(in srgb,var(--main) 60%,#fff);border-radius:6px;overflow:hidden;margin-top:16px;max-width:420px}
 .bar i{display:block;height:100%;background:var(--highlight);transition:width .4s}
 .progress .sep{margin:0 14px}
 .goal{display:inline-flex;align-items:center;gap:12px;font-size:1rem}
