@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bird Backer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Noto+Sans:wght@400;600&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<div class="topstrip" aria-hidden="true"></div>
+<div class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home" aria-label="Bird Backer home">
+      <span class="logo" aria-hidden="true"></span>
+      <span>Bird Backer</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav id="navLinks" class="nav-links" aria-label="Main">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#my-birds" data-nav="my-birds">My Birds</a>
+      <a href="#browse" data-nav="browse">Browse Collections</a>
+      <a href="#signin" class="login-link" id="loginLink">Log In</a>
+      <div class="avatar-wrap" id="avatarWrap" hidden>
+        <button class="avatar" id="avatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"></button>
+        <div class="user-menu" id="userMenu" hidden>
+          <strong id="menuName"></strong>
+          <a href="#profile">Profile</a>
+          <a href="#account">Settings</a>
+          <a href="#help">Help</a>
+          <button type="button" id="logoutBtn">Log Out</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <p>Bird Backer prototype · sample data for user “Molly” · built from the project wireframes</p>
+</footer>
+
+<div class="modal-back" id="modalBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal">
+    <button class="x" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>
+    </button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
