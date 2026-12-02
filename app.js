@@ -401,7 +401,8 @@ function setAccount(el){
   el.innerHTML = `<div class="acct"><form id="af" style="max-width:380px">
     <label class="f" for="dn">Display Name</label><input id="dn" type="text" value="${esc(S.account.display)}">
     <label class="f" for="un">Username</label><input id="un" type="text" value="${esc(S.account.user)}">
-    <label class="f" for="em">Email</label><input id="em" type="email" value="${esc(S.account.email)}">
+    <label class="f" for="em">Email</label><input id="em" class="locked" type="email" value="${esc(S.account.email)}" readonly aria-readonly="true" tabindex="-1">
+    <button type="button" class="btn ghost plain" id="rec" style="margin-top:10px">Request Email Change</button>
     <label class="f" for="pw">Password</label><input id="pw" class="locked" type="password" value="•••••••••••••" readonly aria-readonly="true" tabindex="-1">
     <button type="button" class="btn ghost plain" id="rpc" style="margin-top:10px">Request Password Change</button>
     <p class="err" id="e"></p>
@@ -411,6 +412,14 @@ function setAccount(el){
     const dn=$('#dn').value.trim(), un=$('#un').value.trim(), em=$('#em').value.trim();
     if(!dn||!un||!/^\S+@\S+\.\S+$/.test(em)){ $('#e').textContent='Fill in every field with a valid email.'; return; }
     S.account={display:dn,user:un,email:em}; save(); toast('Account saved'); route(true); };
+  $('#rec').onclick = () => modal('Request Email Change', `<p>Enter the new email address you’d like to use. We’ll send a confirmation link to it, and your email will change once you confirm.</p>
+    <label class="f" for="nem">New email</label><input id="nem" class="mfield" type="email" autocomplete="email">
+    <p class="err" id="ne"></p><div class="btns"><button class="btn" id="nes">Send Confirmation Link</button></div>`, ()=>{
+      $('#nes').onclick = () => { const v=$('#nem').value.trim();
+        if(!/^\S+@\S+\.\S+$/.test(v)){ $('#ne').textContent='Enter a valid email address.'; return; }
+        if(v.toLowerCase()===S.account.email.toLowerCase()){ $('#ne').textContent='That’s already your email address.'; return; }
+        modal('Request Email Change', `<p>A confirmation link would be sent to <strong>${esc(v)}</strong>. Your email will change after you confirm it. (This prototype doesn’t send email.)</p>`); };
+    });
   $('#rpc').onclick = () => modal('Request Password Change', `<p>A password-change link would be sent to <strong>${esc(S.account.email)}</strong>. (This prototype doesn’t send email.)</p>`);
 }
 function setThemes(el){
