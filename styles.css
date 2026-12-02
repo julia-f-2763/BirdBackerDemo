@@ -295,3 +295,5 @@ html.dark-ui .lang-list{background:var(--light)}
 html.dark-ui .lang-list li.act,html.dark-ui .lang-list li:hover{background:var(--accent)}
 #cpw{border:0;border-radius:0;background:var(--light);color:var(--dark)}
 .btn.ghost.plain{outline:0}
+.settings input.locked{background:color-mix(in srgb,var(--main) 45%,transparent);color:color-mix(in srgb,var(--dark) 55%,transparent);cursor:not-allowed;letter-spacing:.1em}
+html.dark-ui .settings input.locked{background:color-mix(in srgb,var(--main) 70%,transparent)}

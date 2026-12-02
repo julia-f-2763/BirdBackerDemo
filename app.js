@@ -402,9 +402,10 @@ function setAccount(el){
     <label class="f" for="dn">Display Name</label><input id="dn" type="text" value="${esc(S.account.display)}">
     <label class="f" for="un">Username</label><input id="un" type="text" value="${esc(S.account.user)}">
     <label class="f" for="em">Email</label><input id="em" type="email" value="${esc(S.account.email)}">
-    <label class="f" for="pw">Password</label><input id="pw" type="password" value="•••••••••••••" disabled>
+    <label class="f" for="pw">Password</label><input id="pw" class="locked" type="password" value="•••••••••••••" readonly aria-readonly="true" tabindex="-1">
+    <button type="button" class="btn ghost plain" id="rpc" style="margin-top:10px">Request Password Change</button>
     <p class="err" id="e"></p>
-    <div class="row"><button class="btn">Save Changes</button><button type="button" class="btn ghost" id="rpc">Request Password Change</button></div>
+    <button class="btn">Save Changes</button>
   </form><div class="center"><div class="bigav" aria-hidden="true">${esc(S.account.display.charAt(0).toUpperCase())}</div><p style="font-family:var(--head);margin-top:8px">${esc(S.account.display)}</p></div></div>`;
   $('#af').onsubmit = e => { e.preventDefault();
     const dn=$('#dn').value.trim(), un=$('#un').value.trim(), em=$('#em').value.trim();
