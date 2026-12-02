@@ -47,7 +47,7 @@ const BIRDS = {
       'American goldfinches are social birds that travel in flocks outside the nesting season, often mixing with pine siskins and redpolls at winter feeders. Their bills change from dull pinkish-brown in winter to bright orange in spring, matching the male’s brilliant breeding plumage.',
       'Goldfinches are among the latest-nesting songbirds in Wisconsin, often waiting until late June or July, when thistles and other plants have gone to seed. The female builds the nest alone and incubates the eggs for about two weeks while the male feeds her on the nest. Outside the breeding season the species wanders in search of good seed crops, so numbers at backyard feeders can rise and fall sharply from one winter to the next.'],
     song:[[3600,4200,.06,.06],[3800,4400,.06,.06],[3600,4200,.06,.06],[4000,3500,.12,0]],wave:'triangle'},
-  cardinal:{name:'Northern Cardinal',sci:'Cardinalis cardinalis',img:A+'cardinal.jpg',
+  cardinal:{name:'Northern Cardinal',sci:'Cardinalis cardinalis',img:A+'cardinal.jpg',pos:'center 12%',
     range:'Year-round in the eastern and central US, southern Canada, Mexico, and the desert Southwest.',
     basic:'The northern cardinal is a familiar backyard bird of thickets, gardens, and forest edges. It eats seeds, fruit, and insects and does not migrate, so its red color brightens snowy winter feeders.',
     id:'Males are bright red all over with a pointed crest and a black mask around a thick, cone-shaped orange-red bill. Females are warm buff-brown with red tinges on the crest, wings, and tail. Both sing loud, clear whistles like “cheer, cheer, cheer” or “birdy, birdy.”',
@@ -172,7 +172,7 @@ const WOOD_SVG = c => `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="78
 function photoHTML(id, cls='ph'){
   const b = BIRDS[id];
   if (S.photos[id]) return `<div class="${cls}" style="background-image:url('${S.photos[id]}')"><span class="mine">Your photo</span></div>`;
-  if (b.img) return `<div class="${cls}" style="background-image:url('${b.img}')" role="img" aria-label="${esc(b.name)}"></div>`;
+  if (b.img) return `<div class="${cls}" style="background-image:url('${b.img}');background-position:${b.pos||'center'}" role="img" aria-label="${esc(b.name)}"></div>`;
   return `<div class="${cls} placeholder-ph" role="img" aria-label="${esc(b.name)} illustration">${WOOD_SVG(b.tone||'#333')}</div>`;
 }
 function cardHTML(id){
@@ -549,7 +549,7 @@ function openBird(id){
     if (showMap) return b.map ? `<div class="media map"><img src="${b.map}" alt="Range map for ${esc(b.name)}"></div>`
       : `<div class="media map"><div class="rangebox"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 30 60 12l60 4 50 14 10 30-24 30-40 14-36-4-30-20-24-30z" fill="#d6c3e4"/><path d="M60 40l50-4 40 12 4 22-26 20-40 4-28-18z" fill="#9c6aa8" opacity=".75"/></svg><p class="note" style="margin:0">${esc(b.range)}</p><p class="note" style="margin:4px 0 0;opacity:.6">Range illustration — detailed map to come</p></div></div>`;
     if (S.photos[id]) return `<div class="media"><img src="${S.photos[id]}" alt="Your photo of ${esc(b.name)}"><span class="cap">Your photo · <button class="linkbtn" id="rmPhoto">Remove</button></span></div>`;
-    if (b.large||b.img) return `<div class="media"><img src="${b.large||b.img}" alt="${esc(b.name)}"></div>`;
+    if (b.large||b.img) return `<div class="media"><img src="${b.large||b.img}" alt="${esc(b.name)}" style="object-position:${b.pos||'center'}"></div>`;
     return `<div class="media placeholder-ph">${WOOD_SVG(b.tone)}</div>`;
   };
   const text = () => upload
