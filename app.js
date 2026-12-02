@@ -350,12 +350,13 @@ function collection(k){
   </section>`;
   $('#add').onclick = () => { toggleSave(k); $('#add').textContent = isSaved(k)?'Added ✓':'Add Collection'; };
 }
-let sortSel=new Set(), sorterOpen=true;
+let sortSel=new Set(), showAll=true, sorterOpen=true;
 function myBirds(){
   const d = ds();
   if(!d){ main.innerHTML = `<section class="sheet mid"><h1>My Birds</h1><div class="empty">No data set is active. Retrieve one from the Trash Bin or import data in <a href="#data">Settings › Data</a>.</div></section>`; return; }
   sortSel.forEach(k=>{ if(!d.saved.includes(k)) sortSel.delete(k); });
-  const all = sortSel.size===0;
+  if (sortSel.size===0) showAll=true;
+  const all = showAll;
   const pool = all ? Object.keys(BIRDS) : [...new Set([...sortSel].flatMap(k=>COLLECTIONS[k].birds))];
   const found = pool.filter(isFound), total = d.found.length, pct = Math.min(100, Math.round(total/Math.max(1,S.goal)*100));
   main.innerHTML = `<div class="mybirds">
@@ -377,7 +378,9 @@ function myBirds(){
     </section></div>`;
   $('#tog').onclick = () => { sorterOpen=!sorterOpen; myBirds(); };
   main.querySelectorAll('[name=srt]').forEach(r=>r.onchange=()=>{
-    if (r.value==='all') sortSel.clear(); else if (r.checked) sortSel.add(r.value); else sortSel.delete(r.value);
+    if (r.value==='all') showAll = r.checked || sortSel.size===0;
+    else if (r.checked) { sortSel.add(r.value); showAll=false; }
+    else { sortSel.delete(r.value); if (!sortSel.size) showAll=true; }
     myBirds(); main.querySelector(`[name=srt][value="${r.value}"]`)?.focus(); });
   $('#goal').onchange = e => { S.goal=Math.max(1,parseInt(e.target.value)||10); save(); myBirds(); };
 }
