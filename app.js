@@ -185,7 +185,17 @@ const main = $('#main');
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate = t => new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 let toastT;
-const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); };
+const toast = (m, action) => {
+  const t=$('#toast'); t.textContent='';
+  const s=document.createElement('span'); s.textContent=m; t.appendChild(s);
+  t.classList.toggle('has-action', !!action);
+  if (action) { const b=document.createElement('button'); b.type='button'; b.className='toast-btn'; b.textContent=action.label;
+    b.onclick=()=>{ clearTimeout(toastT); t.classList.remove('show'); action.run(); }; t.appendChild(b); }
+  t.classList.add('show'); clearTimeout(toastT);
+  const hide=()=>{ toastT=setTimeout(()=>t.classList.remove('show'), action?7000:2600); };
+  t.onmouseenter=()=>clearTimeout(toastT); t.onmouseleave=hide; t.onfocusin=()=>clearTimeout(toastT); t.onfocusout=hide;
+  hide();
+};
 const birdImg = id => S.photos[id] || BIRDS[id].img;
 const WOOD_SVG = c => `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="78" y="0" width="22" height="120" rx="4" fill="#8b6b4a"/><path d="M78 30c-10 2-22 10-28 22-4 8-4 20 2 30l-8 26 12-20c8 4 16 2 22-2z" fill="${c}"/><path d="M58 40c-6-6-6-14 2-18 6-3 14 0 18 8z" fill="${c==='#1b1b1b'||c==='#2b2b2b'?'#d0262f':c}"/><path d="M60 32 38 30l22 6z" fill="#3a3a3a"/><circle cx="66" cy="31" r="2.4" fill="#fff"/><path d="M60 52c4 10 4 22 0 32" stroke="#fff" stroke-width="4" fill="none" opacity=".75"/></svg>`;
 
@@ -664,8 +674,17 @@ function shrink(file){
 function setFound(id, on){
   if(!S.loggedIn){ go('signin'); return; }
   const d = ds(); if(!d){ toast('No active data set'); return; }
+  const was = d.found.includes(id);
   d.found = d.found.filter(x=>x!==id); if(on) d.found.push(id); save();
-  toast(on ? `${BIRDS[id].name} marked as found` : `${BIRDS[id].name} marked as not found`);
+  if (on) { toast(`${BIRDS[id].name} marked as found`); return; }
+  if (!was) return;
+  toast(`${BIRDS[id].name} removed from My Birds`, {label:'Undo', run:()=>{
+    const dd=ds(); if(!dd) return;
+    if(!dd.found.includes(id)) dd.found.push(id); save();
+    const c=$('#bcChk'); if(c && !$('#modalBack').hidden) c.checked=true;
+    if (location.hash==='#my-birds') myBirds(); else route(true);
+    toast(`${BIRDS[id].name} is back in My Birds`);
+  }});
 }
 
 /* ---------------- Sound (synthesized approximation) ---------------- */
