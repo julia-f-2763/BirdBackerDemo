@@ -377,7 +377,7 @@ function profile(){
     <p class="note">@${esc(S.account.user)}</p>
     ${(()=>{const nf=d?d.found.length:0, ns=d?d.saved.length:0; return `<p><strong>${nf}</strong> ${nf===1?'bird':'birds'} found · <strong>${ns}</strong> ${ns===1?'collection':'collections'} saved</p>`;})()}
     <p class="note">Active data set: ${d?esc(d.name):'none'}</p>
-    <div class="btns" style="justify-content:flex-start"><a class="btn" href="#my-birds">My Birds</a><a class="btn ghost" href="#account">Settings</a></div></div>
+    <div class="btns" style="justify-content:flex-start"><a class="btn" href="#my-birds">My Birds</a><a class="btn ghost plain" href="#account">Settings</a></div></div>
     <div class="bigav" aria-hidden="true">${esc(S.account.display.charAt(0).toUpperCase())}</div></div></section>`;
 }
 function help(){

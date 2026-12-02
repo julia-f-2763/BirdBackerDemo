@@ -294,3 +294,4 @@ html.dark-ui .lang-list{background:var(--light)}
 .lang-list li.act,.lang-list li:hover{background:color-mix(in srgb,var(--accent) 60%,#fff)}
 html.dark-ui .lang-list li.act,html.dark-ui .lang-list li:hover{background:var(--accent)}
 #cpw{border:0;border-radius:0;background:var(--light);color:var(--dark)}
+.btn.ghost.plain{outline:0}
