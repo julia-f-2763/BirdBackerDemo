@@ -50,6 +50,8 @@ main{flex:1;outline:none}
 .hero{height:clamp(150px,26vw,260px);background:#bbb center/cover no-repeat;position:relative}
 .hero-art{background:none;overflow:hidden}
 .hero-art svg{display:block;width:100%;height:100%}
+.hero-photo{overflow:hidden}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .hero.tall{height:clamp(170px,30vw,300px)}
 .sheet{margin:var(--gap);background:color-mix(in srgb,var(--light) 90%,transparent);padding:clamp(18px,3vw,32px)}
 .sheet.narrow{max-width:420px;margin-inline:auto}
