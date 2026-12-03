@@ -309,3 +309,21 @@ html.dark-ui .settings input.locked{background:color-mix(in srgb,var(--main) 70%
 .credits ul{margin:8px 0 0;padding-left:20px;font-size:.88rem;columns:2 260px}
 .credits li{margin:2px 0;break-inside:avoid}
 .birdcard .media .cap a{color:inherit}
+
+/* Accessibility options */
+.switch.a11y-opt{align-items:flex-start;margin-top:14px}
+.switch.a11y-opt span{display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.switch.a11y-opt small{font:.8rem var(--body);opacity:.8}
+.toast-x{background:none;border:0;color:inherit;font:700 1.3rem/1 var(--head);padding:4px 6px;cursor:pointer}
+html.a11y-motion *,html.a11y-motion *::before,html.a11y-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a11y-spacing body{line-height:1.8;letter-spacing:.06em;word-spacing:.16em}
+html.a11y-spacing p{margin-bottom:1.2em}
+html.a11y-underline a{text-decoration:underline!important;text-underline-offset:3px}
+html.a11y-targets .btn{min-height:52px;padding:14px 26px}
+html.a11y-targets .chk{width:32px;height:32px}
+html.a11y-targets .chk:checked::after{width:20px;height:12px}
+html.a11y-targets .nav-links a,html.a11y-targets .brand{padding:0 18px}
+html.a11y-focus :focus-visible{outline:5px solid var(--dark)!important;outline-offset:3px!important}
+html.a11y-contrast .sheet{background:var(--light)}
+html.a11y-contrast .note,html.a11y-contrast .coll .meta,html.a11y-contrast .switch.a11y-opt small{opacity:1}
+html.a11y-contrast .coll a{color:var(--dark)}

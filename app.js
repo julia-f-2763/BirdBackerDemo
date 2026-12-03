@@ -162,7 +162,7 @@ const KEY='birdbacker-proto-v1';
 const fresh = () => ({
   loggedIn:true,
   account:{display:'Molly',user:'mollyklein1',email:'mollyklein1@gmail.com'},
-  theme:'default',customThemes:[],fontSize:16,dys:false,lang:'English',goal:10,
+  theme:'default',customThemes:[],fontSize:16,dys:false,a11y:{},lang:'English',goal:10,
   photos:{},
   active:'d1',
   data:[
@@ -191,7 +191,11 @@ const toast = (m, action) => {
   t.classList.toggle('has-action', !!action);
   if (action) { const b=document.createElement('button'); b.type='button'; b.className='toast-btn'; b.textContent=action.label;
     b.onclick=()=>{ clearTimeout(toastT); t.classList.remove('show'); action.run(); }; t.appendChild(b); }
+  const stay = S.a11y && S.a11y.toast;
+  if (stay) { const x=document.createElement('button'); x.type='button'; x.className='toast-x'; x.setAttribute('aria-label','Close message'); x.textContent='×';
+    x.onclick=()=>t.classList.remove('show'); t.appendChild(x); t.classList.add('has-action'); }
   t.classList.add('show'); clearTimeout(toastT);
+  if (stay) { t.onmouseenter=t.onmouseleave=t.onfocusin=t.onfocusout=null; return; }
   const hide=()=>{ toastT=setTimeout(()=>t.classList.remove('show'), action?7000:2600); };
   t.onmouseenter=()=>clearTimeout(toastT); t.onmouseleave=hide; t.onfocusin=()=>clearTimeout(toastT); t.onfocusout=hide;
   hide();
@@ -251,7 +255,19 @@ function applyPrefs(){
   r.style.colorScheme = t.ui==='dark' ? 'dark' : 'light';
   r.style.fontSize = S.fontSize + 'px';
   r.classList.toggle('dys', !!S.dys);
+  const a=S.a11y||{};
+  if (a.contrast){ const dk=t.ui==='dark'; r.style.setProperty('--dark', dk?'#FFFFFF':'#000000'); }
+  A11Y.forEach(([k])=>r.classList.toggle('a11y-'+k, !!a[k]));
 }
+const A11Y = [
+  ['contrast','High contrast','Black text on solid backgrounds'],
+  ['motion','Reduce motion','Turns off animations and transitions'],
+  ['spacing','Extra text spacing','More space between lines, letters and words'],
+  ['underline','Underline links','Links are always underlined, not shown by color alone'],
+  ['targets','Larger buttons and checkboxes','Bigger targets for touch and limited mobility'],
+  ['focus','Stronger focus outline','A thick, clear outline when moving with the Tab key'],
+  ['toast','Keep messages on screen','Pop-up messages like Undo stay until you close them'],
+];
 
 /* ---------------- Router ---------------- */
 const NEED_LOGIN = ['home','my-birds','profile','account','themes','language','accessibility','data','help'];
@@ -315,7 +331,7 @@ function createAccount(){
     const err = !u?'Choose a username.':p.length<6?'Password must be at least 6 characters.':p!==p2?'Passwords don’t match.':!/^\S+@\S+\.\S+$/.test(em)?'Enter a valid email.':'';
     if(err){ $('#e').textContent=err; return; }
     const keep = S; S = fresh(); S.account={display:u,user:u,email:em};
-    S.data=[{id:'d1',name:'mydata1.json',saved:[],found:[]}]; S.theme=keep.theme; S.fontSize=keep.fontSize; S.dys=keep.dys;
+    S.data=[{id:'d1',name:'mydata1.json',saved:[],found:[]}]; S.theme=keep.theme; S.fontSize=keep.fontSize; S.dys=keep.dys; S.a11y=keep.a11y||{};
     save(); applyPrefs(); toast('Account created'); go('home'); };
 }
 function home(){
@@ -511,6 +527,7 @@ function setAccess(el){
   <div class="fs-row"><div class="fs-slider"><input type="range" id="fs" min="14" max="30" step="2" value="${S.fontSize}" list="fsl"><datalist id="fsl">${[14,16,18,20,22,24,26,28,30].map(n=>`<option value="${n}">`).join('')}</datalist></div>
   <output class="fs-preview" id="fo" for="fs">${S.fontSize}px · Aa</output><button class="btn sm" id="fr">Reset</button></div>
   <label class="switch"><input type="checkbox" class="chk" id="dy" ${S.dys?'checked':''}> Dyslexia-friendly font</label>
+  ${A11Y.map(([k,l,d])=>`<label class="switch a11y-opt"><input type="checkbox" class="chk" data-a11y="${k}" ${S.a11y&&S.a11y[k]?'checked':''}><span>${l}<small>${d}</small></span></label>`).join('')}
   <p class="note" style="margin-top:14px">Changes apply across every page and are remembered on this device.</p>`;
   const fill = n => $('#fs').style.setProperty('--p', ((n-14)/16*100)+'%');
   const set = n => { S.fontSize=n; save(); applyPrefs(); $('#fo').textContent=n+'px · Aa'; $('#fs').value=n; fill(n); };
@@ -518,6 +535,7 @@ function setAccess(el){
   $('#fs').oninput = e => set(+e.target.value);
   $('#fr').onclick = () => set(16);
   $('#dy').onchange = e => { S.dys=e.target.checked; save(); applyPrefs(); };
+  el.querySelectorAll('[data-a11y]').forEach(c=>c.onchange=()=>{ S.a11y={...(S.a11y||{}),[c.dataset.a11y]:c.checked}; save(); applyPrefs(); });
 }
 function setData(el){
   const a = ds();
