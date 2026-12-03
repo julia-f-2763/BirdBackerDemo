@@ -78,6 +78,7 @@ input[type=text],input[type=email],input[type=password],input[type=search],selec
 .card{background:var(--label);display:flex;flex-direction:column;cursor:pointer;border:0;padding:0;font:inherit;color:var(--dark);text-align:left;transition:transform .15s}
 .card:hover{transform:translateY(-2px)}
 .card .ph{aspect-ratio:4/3.6;background:#ccc center/cover no-repeat;position:relative}
+.card .ph.remote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card .ph .mine{position:absolute;left:6px;top:6px;background:var(--light);font-size:.72rem;padding:2px 6px;border-radius:2px}
 .card .lb{display:flex;align-items:center;gap:10px;padding:6px 10px;min-height:44px;font-family:var(--head);font-size:.92rem}
 .card .lb .chk{background:#fff}
@@ -303,3 +304,6 @@ html.dark-ui .lang-list li.act,html.dark-ui .lang-list li:hover{background:var(-
 .settings input.locked[type=password]{letter-spacing:.1em}
 html.dark-ui .settings input.locked{background:color-mix(in srgb,var(--main) 70%,transparent)}
 #nem{border:0;border-radius:0;background:var(--light);color:var(--dark)}
+.credits ul{margin:8px 0 0;padding-left:20px;font-size:.88rem;columns:2 260px}
+.credits li{margin:2px 0;break-inside:avoid}
+.birdcard .media .cap a{color:inherit}
