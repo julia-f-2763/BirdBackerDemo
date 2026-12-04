@@ -283,6 +283,9 @@ function route(keep){
   if (v.startsWith('collection-') && COLLECTIONS[v.slice(11)]) collection(v.slice(11));
   else if (SETTINGS.includes(v)) settings(v);
   else (views[v]||home)();
+  const TITLES={welcome:'Welcome',signin:'Sign In','create-account':'Create Account',home:'Home',about:'About','my-birds':'My Birds',browse:'Browse Collections',profile:'Profile',help:'Help',account:'Account Settings',themes:'Theme Settings',language:'Language Settings',accessibility:'Accessibility Settings',data:'Data Settings'};
+  const pg = v.startsWith('collection-') && COLLECTIONS[v.slice(11)] ? COLLECTIONS[v.slice(11)].name : (TITLES[v] || 'Home');
+  document.title = pg + ' | Bird Backer';
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on', a.dataset.nav===v || (v.startsWith('collection-')&&a.dataset.nav==='browse')));
   $('#loginLink').hidden = S.loggedIn;
   $('#avatarWrap').hidden = !S.loggedIn;
@@ -644,7 +647,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------------- Bird card ---------------- */
 function openBird(id){
-  const b = BIRDS[id]; let showMap=false, adv=false, upload=false, pending=null;
+  const b = BIRDS[id]; document.title = b.name + ' | Bird Backer'; let showMap=false, adv=false, upload=false, pending=null;
   const media = () => {
     if (showMap) return b.map ? `<div class="media map"><img src="${b.map}" alt="Range map for ${esc(b.name)}"></div>`
       : `<div class="media map"><div class="rangebox"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 30 60 12l60 4 50 14 10 30-24 30-40 14-36-4-30-20-24-30z" fill="#d6c3e4"/><path d="M60 40l50-4 40 12 4 22-26 20-40 4-28-18z" fill="#9c6aa8" opacity=".75"/></svg><p class="note" style="margin:0">${esc(b.range)}</p><p class="note" style="margin:4px 0 0;opacity:.6">Range illustration — detailed map to come</p></div></div>`;
