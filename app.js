@@ -475,8 +475,8 @@ function setThemes(el){
   const all = [...Object.entries(THEMES).map(([id,t])=>({id,...t})), ...S.customThemes];
   const cur = THEMES[S.theme] || S.customThemes.find(c=>c.id===S.theme) || THEMES.default;
   const F = [['dark','Dark Color'],['light','Light Color'],['main','Main Color'],['highlight','Highlight Color'],['accent','Accent Color']];
-  el.innerHTML = `<h3>Theme</h3><div class="swatches">${all.map(t=>`<button class="theme-chip ${t.id===S.theme?'on':''}" data-th="${esc(t.id)}" aria-pressed="${t.id===S.theme}">
-      <span class="d">${['dark','highlight','accent','main','light'].map(k=>`<i style="background:${t[k]}"></i>`).join('')}</span>${esc(t.name)}</button>`).join('')}</div>
+  el.innerHTML = `<h3>Theme</h3><div class="swatches">${all.map(t=>`<div class="chip-wrap"><button class="theme-chip ${t.id===S.theme?'on':''}" data-th="${esc(t.id)}" aria-pressed="${t.id===S.theme}">
+      <span class="d">${['dark','highlight','accent','main','light'].map(k=>`<i style="background:${t[k]}"></i>`).join('')}</span>${esc(t.name)}</button>${THEMES[t.id]?'':`<button type="button" class="theme-del" data-del="${esc(t.id)}" aria-label="Delete ${esc(t.name)} theme" title="Delete theme">×</button>`}</div>`).join('')}</div>
     <h3 style="margin-top:24px">Custom Theme</h3><form id="tf" style="max-width:360px">
     ${F.map(([k,l])=>`<label class="f" for="c-${k}">${l}</label><div class="color-row"><input type="color" id="c-${k}" value="${cur[k]}" aria-label="${l} picker"><input type="text" id="t-${k}" value="${cur[k].toUpperCase()}" aria-label="${l} hex"></div>`).join('')}
     <label class="f" for="tn">Theme Name</label><input id="tn" type="text" placeholder="My Theme Name">
@@ -487,6 +487,13 @@ function setThemes(el){
     $('#t-'+k).oninput = e => { const v=e.target.value.trim(); if(/^#[0-9a-f]{6}$/i.test(v)){ $('#c-'+k).value=v; r.style.setProperty('--'+k,v);} };
   });
   el.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{ S.theme=b.dataset.th; save(); applyPrefs(); setThemes(el); toast('Theme applied'); });
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const i=S.customThemes.findIndex(c=>c.id===b.dataset.del); if(i<0) return;
+    const [t]=S.customThemes.splice(i,1), wasOn=S.theme===t.id;
+    if (wasOn) S.theme='default';
+    save(); applyPrefs(); setThemes(el);
+    toast(`Deleted “${t.name}”`, {label:'Undo', run:()=>{ S.customThemes.splice(i,0,t); if(wasOn) S.theme=t.id; save(); applyPrefs(); setThemes(el); }});
+  });
   $('#tf').onsubmit = e => { e.preventDefault();
     const name=$('#tn').value.trim(); if(!name){ $('#e').textContent='Give your theme a name.'; return; }
     const t={id:'c'+Date.now(),name}; F.forEach(([k])=>t[k]=$('#c-'+k).value);

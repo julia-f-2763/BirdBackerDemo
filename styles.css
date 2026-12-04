@@ -164,6 +164,11 @@ html.dark-ui .settings select,html.dark-ui .lang-btn{background-image:url("data:
 .color-row input[type=color]::-webkit-color-swatch{border:0;border-radius:0}
 .color-row input[type=color]::-moz-color-swatch{border:0;border-radius:0}
 .color-row input[type=text]{max-width:130px;font-family:monospace}
+.chip-wrap{position:relative;display:flex}
+.chip-wrap .theme-chip{flex:1}
+.chip-wrap:has(.theme-del) .theme-chip{padding-right:38px}
+.theme-del{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;background:transparent;color:var(--dark);font:700 1.25rem/1 var(--head);cursor:pointer;display:grid;place-items:center}
+.theme-del:hover{background:var(--accent)}
 .theme-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border:2px solid transparent;background:#fff8;cursor:pointer;font:inherit;color:var(--dark);text-align:left;min-height:44px}
 .theme-chip.on{border-color:var(--dark)}
 .theme-chip span.d{display:flex}
