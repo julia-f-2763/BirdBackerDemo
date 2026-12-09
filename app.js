@@ -723,12 +723,20 @@ function shrink(file){
     const s=Math.min(1,900/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=im.width*s; c.height=im.height*s;
     c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.82)); }; im.src=r.result; }; r.readAsDataURL(file); });
 }
+/* Clarity task tracking: time from page load until the visitor marks a new bird as found (sent once per visit) */
+let taskSent = false;
+function trackFound(){
+  if (taskSent) return; taskSent = true;
+  const s = performance.now()/1000;
+  const bucket = s < 10 ? '0-10s' : s < 30 ? '10-30s' : s < 60 ? '30-60s' : '60s+';
+  if (typeof window.clarity === 'function') { window.clarity('set','time_to_complete',bucket); window.clarity('event','completed'); }
+}
 function setFound(id, on){
   if(!S.loggedIn){ go('signin'); return; }
   const d = ds(); if(!d){ toast('No active data set'); return; }
   const was = d.found.includes(id);
   d.found = d.found.filter(x=>x!==id); if(on) d.found.push(id); save();
-  if (on) { toast(`${BIRDS[id].name} marked as found`); return; }
+  if (on) { if(!was) trackFound(); toast(`${BIRDS[id].name} marked as found`); return; }
   if (!was) return;
   toast(`${BIRDS[id].name} removed from My Birds`, {label:'Undo', run:()=>{
     const dd=ds(); if(!dd) return;
