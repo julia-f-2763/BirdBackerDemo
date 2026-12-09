@@ -332,3 +332,9 @@ html.a11y-focus :focus-visible{outline:5px solid var(--dark)!important;outline-o
 html.a11y-contrast .sheet{background:var(--light)}
 html.a11y-contrast .note,html.a11y-contrast .coll .meta,html.a11y-contrast .switch.a11y-opt small{opacity:1}
 html.a11y-contrast .coll a{color:var(--dark)}
+
+/* A/B test, variant B: navigation items sit on the left, next to the logo (desktop) */
+@media (min-width:761px){
+  html[data-variant=b] .nav-in{justify-content:flex-start}
+  html[data-variant=b] .brand{margin-right:0}
+}
