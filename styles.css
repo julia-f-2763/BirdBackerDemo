@@ -98,7 +98,7 @@ html.dark-ui .card .lb .chk{background:var(--light)}
 .coll a{font-family:var(--head);font-size:1.2rem;text-decoration:none;color:#fff}
 html.dark-ui .coll a{color:var(--light)}
 .coll .meta{font-size:.82rem;color:var(--dark);opacity:.85}
-.btn.add,.btn.add.on{background:#B365AE;color:var(--dark);flex:none}
+.btn.add,.btn.add.on{background:#B365AE;color:#fff;flex:none}
 .search{max-width:320px;position:relative;margin:6px 0 4px}
 .search input{border:0;border-radius:0;background:#fff;-webkit-appearance:none;appearance:none}
 html.dark-ui .search input{background:var(--accent);color:var(--dark)}
