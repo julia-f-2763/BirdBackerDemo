@@ -338,3 +338,6 @@ html.a11y-contrast .coll a{color:var(--dark)}
   html[data-variant=b] .nav-in{justify-content:flex-start}
   html[data-variant=b] .brand{margin-right:0}
 }
+
+/* Home, Welcome and About: paragraphs use the full width of the box */
+body[data-view=home] .sheet p,body[data-view=welcome] .sheet p,body[data-view=about] .sheet p{max-width:none}
