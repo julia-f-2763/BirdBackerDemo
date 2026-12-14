@@ -467,13 +467,21 @@ function setAccount(el){
     <button type="button" class="btn ghost plain" id="rec" style="margin-top:10px">Request Email Change</button>
     <label class="f" for="pw">Password</label><input id="pw" class="locked" type="password" value="•••••••••••••" readonly aria-readonly="true" tabindex="-1">
     <button type="button" class="btn ghost plain" id="rpc" style="margin-top:10px">Request Password Change</button>
-    <p class="err" id="e"></p>
-    <button class="btn">Save Changes</button>
-  </form><div class="center"><div class="bigav" aria-hidden="true">${esc(S.account.display.charAt(0).toUpperCase())}</div><p style="font-family:var(--head);margin-top:8px">${esc(S.account.display)}</p></div></div>`;
-  $('#af').onsubmit = e => { e.preventDefault();
-    const dn=$('#dn').value.trim(), un=$('#un').value.trim(), em=$('#em').value.trim();
-    if(!dn||!un){ $('#e').textContent='Fill in your display name and username.'; return; }
-    const old=S.account.user; S.account={display:dn,user:un,email:em}; rememberAccount(old); save(); toast('Account saved'); route(true); };
+    <p class="err" id="e" aria-live="polite"></p>
+  </form><div class="center"><div class="bigav" id="acAv" aria-hidden="true">${esc(S.account.display.charAt(0).toUpperCase())}</div><p id="acName" style="font-family:var(--head);margin-top:8px">${esc(S.account.display)}</p></div></div>`;
+  // Changes save automatically as you type (no Save button)
+  let acT;
+  const autoSave = () => {
+    const dn=$('#dn').value.trim(), un=$('#un').value.trim();
+    if(!dn||!un){ $('#e').textContent = !dn ? 'Display name can’t be empty.' : 'Username can’t be empty.'; return; }
+    $('#e').textContent='';
+    if (dn===S.account.display && un===S.account.user) return;
+    const old=S.account.user; S.account={...S.account, display:dn, user:un}; rememberAccount(old); save();
+    $('#acAv').textContent = dn.charAt(0).toUpperCase(); $('#acName').textContent = dn;
+    $('#avatarBtn').textContent = dn.charAt(0).toUpperCase(); $('#menuName').textContent = dn;
+  };
+  ['#dn','#un'].forEach(s => { const i=$(s); i.oninput = () => { clearTimeout(acT); acT=setTimeout(autoSave,400); }; i.onchange = () => { clearTimeout(acT); autoSave(); }; });
+  $('#af').onsubmit = e => { e.preventDefault(); clearTimeout(acT); autoSave(); };
   $('#rec').onclick = () => modal('Request Email Change', `<p>Enter the new email address you’d like to use. We’ll send a confirmation link to it, and your email will change once you confirm.</p>
     <label class="f" for="nem">New email</label><input id="nem" class="mfield" type="email" autocomplete="email">
     <p class="err" id="ne"></p><div class="btns"><button class="btn" id="nes">Send Confirmation Link</button></div>`, ()=>{
