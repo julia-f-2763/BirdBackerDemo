@@ -173,6 +173,14 @@ const fresh = () => ({
 });
 let S;
 try{ S = JSON.parse(localStorage.getItem(KEY)) || fresh(); }catch(e){ S = fresh(); }
+/* Known accounts on this device, by username, so signing in again keeps the display name that account set */
+const acctKey = u => String(u||'').trim().toLowerCase();
+function rememberAccount(oldUser){
+  S.accounts = S.accounts || {};
+  if (oldUser && acctKey(oldUser)!==acctKey(S.account.user)) delete S.accounts[acctKey(oldUser)];
+  if (S.account && S.account.user) S.accounts[acctKey(S.account.user)] = {...S.account};
+}
+if (!S.accounts) rememberAccount();
 (S.data||[]).forEach(d=>{ if(/\.format$/i.test(d.name)) d.name=d.name.replace(/\.format$/i,'.json'); });
 const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ /* storage full or blocked: keep in memory */ } };
 const ds = () => S.data.find(d=>d.id===S.active && !d.deleted) || S.data.find(d=>!d.deleted) || null;
@@ -313,7 +321,9 @@ function signin(){
   </form><p class="note" style="margin-top:16px">New here? <a href="#create-account">Create an account</a></p></section>`;
   $('#f').onsubmit = e => { e.preventDefault();
     if(!$('#u').value.trim()||!$('#p').value){ $('#e').textContent='Enter your username and password.'; return; }
-    S.loggedIn=true; save(); toast('Signed in'); go('home'); };
+    const u=$('#u').value.trim(), known=(S.accounts||{})[acctKey(u)];
+    S.account = known ? {...known} : {display:u, user:u, email:''};
+    rememberAccount(); S.loggedIn=true; save(); toast(`Signed in as ${S.account.display}`); go('home'); };
   $('#forgot').onclick = () => modal('Forgot Password', `<p>Enter the email on your account and we’ll send a reset link.</p>
     <label class="f" for="fe">Email</label><input id="fe" type="email" value="${esc(S.account.email)}">
     <div class="btns"><button class="btn" id="fs">Send Reset Link</button></div>`, ()=>{
@@ -333,7 +343,7 @@ function createAccount(){
     const u=$('#u').value.trim(), p=$('#p').value, p2=$('#p2').value, em=$('#em').value.trim();
     const err = !u?'Choose a username.':p.length<6?'Password must be at least 6 characters.':p!==p2?'Passwords don’t match.':!/^\S+@\S+\.\S+$/.test(em)?'Enter a valid email.':'';
     if(err){ $('#e').textContent=err; return; }
-    const keep = S; S = fresh(); S.account={display:u,user:u,email:em};
+    const keep = S; S = fresh(); S.accounts=keep.accounts||{}; S.account={display:u,user:u,email:em}; rememberAccount();
     S.data=[{id:'d1',name:'mydata1.json',saved:[],found:[]}]; S.theme=keep.theme; S.fontSize=keep.fontSize; S.dys=keep.dys; S.a11y=keep.a11y||{};
     save(); applyPrefs(); toast('Account created'); go('home'); };
 }
@@ -462,8 +472,8 @@ function setAccount(el){
   </form><div class="center"><div class="bigav" aria-hidden="true">${esc(S.account.display.charAt(0).toUpperCase())}</div><p style="font-family:var(--head);margin-top:8px">${esc(S.account.display)}</p></div></div>`;
   $('#af').onsubmit = e => { e.preventDefault();
     const dn=$('#dn').value.trim(), un=$('#un').value.trim(), em=$('#em').value.trim();
-    if(!dn||!un||!/^\S+@\S+\.\S+$/.test(em)){ $('#e').textContent='Fill in every field with a valid email.'; return; }
-    S.account={display:dn,user:un,email:em}; save(); toast('Account saved'); route(true); };
+    if(!dn||!un){ $('#e').textContent='Fill in your display name and username.'; return; }
+    const old=S.account.user; S.account={display:dn,user:un,email:em}; rememberAccount(old); save(); toast('Account saved'); route(true); };
   $('#rec').onclick = () => modal('Request Email Change', `<p>Enter the new email address you’d like to use. We’ll send a confirmation link to it, and your email will change once you confirm.</p>
     <label class="f" for="nem">New email</label><input id="nem" class="mfield" type="email" autocomplete="email">
     <p class="err" id="ne"></p><div class="btns"><button class="btn" id="nes">Send Confirmation Link</button></div>`, ()=>{
